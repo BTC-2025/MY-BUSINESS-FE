@@ -1,34 +1,45 @@
 import React from 'react';
-import { Menu, Search, Grid, HelpCircle, Settings } from 'lucide-react';
+import { Menu, Search, Grid, HelpCircle, Settings, ArrowLeft } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { useBusinesses } from '../../context/BusinessContext';
+import { useAuth } from '../../context/AuthContext';
 
 const TopAppBar = () => {
+    const navigate = useNavigate();
+    const { selectedBusiness } = useBusinesses();
+    const { user } = useAuth();
+
     return (
-        <header className="top-app-bar">
+        <header className="top-app-bar" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 16px', height: '64px', borderBottom: '1px solid #e0e0e0', backgroundColor: '#fff', width: '100%', zIndex: 50 }}>
             <div className="flex items-center gap-4">
-                <button className="btn-icon">
-                    <Menu size={24} />
+                <button
+                    onClick={() => navigate('/businesses')}
+                    className="btn-icon text-gray-500 hover:bg-gray-100 rounded-full p-2 mr-1 transition"
+                    title="Back to my businesses"
+                >
+                    <ArrowLeft size={20} />
                 </button>
                 <div className="flex items-center gap-2">
-                    <div className="flex items-center justify-center p-1 bg-primary text-white" style={{ borderRadius: '4px', backgroundColor: 'var(--color-primary)' }}>
+                    <div className="flex items-center justify-center p-1 bg-primary text-white" style={{ borderRadius: '4px', backgroundColor: '#1a73e8' }}>
                         <span style={{ fontWeight: 'bold', fontSize: '18px', padding: '0 4px' }}>ß</span>
                     </div>
-                    <h1 className="text-h2" style={{ color: 'var(--text-secondary)' }}>
-                        Beta Business Profile
+                    <h1 className="text-h2" style={{ color: '#3c4043', fontSize: '1.25rem', fontWeight: 600, fontFamily: 'Google Sans, Roboto, Arial, sans-serif' }}>
+                        {selectedBusiness ? selectedBusiness.name : 'Beta Business Profile'}
                     </h1>
                 </div>
             </div>
 
-            <div className="flex items-center justify-between" style={{ flex: 1, padding: '0 40px' }}>
+            <div className="flex items-center justify-center" style={{ flex: 1, padding: '0 40px' }}>
                 <div className="flex items-center" style={{
-                    background: 'var(--bg-hover)',
-                    padding: '8px 16px',
+                    background: '#f1f3f4',
+                    padding: '10px 16px',
                     borderRadius: '8px',
                     width: '100%',
-                    maxWidth: '720px',
+                    maxWidth: '500px',
                     margin: '0 auto',
-                    transition: 'background-color 0.2s'
+                    transition: 'background-color 0.2s, box-shadow 0.2s',
                 }}>
-                    <Search size={20} color="var(--text-secondary)" style={{ marginRight: '16px' }} />
+                    <Search size={20} color="#5f6368" style={{ marginRight: '16px' }} />
                     <input
                         type="text"
                         placeholder="Search business accounts..."
@@ -37,17 +48,18 @@ const TopAppBar = () => {
                             background: 'transparent',
                             outline: 'none',
                             width: '100%',
-                            fontSize: '16px',
-                            fontFamily: 'Roboto, sans-serif'
+                            fontSize: '15px',
+                            fontFamily: 'Roboto, sans-serif',
+                            color: '#202124'
                         }}
                     />
                 </div>
             </div>
 
             <div className="flex items-center gap-4">
-                <button className="btn-icon"><HelpCircle size={24} /></button>
-                <button className="btn-icon"><Settings size={24} /></button>
-                <button className="btn-icon"><Grid size={24} /></button>
+                <button className="btn-icon p-2 hover:bg-gray-100 rounded-full transition"><HelpCircle size={24} color="#5f6368" /></button>
+                <button className="btn-icon p-2 hover:bg-gray-100 rounded-full transition"><Settings size={24} color="#5f6368" /></button>
+                <button className="btn-icon p-2 hover:bg-gray-100 rounded-full transition"><Grid size={24} color="#5f6368" /></button>
                 <div style={{
                     width: '32px',
                     height: '32px',
@@ -58,9 +70,10 @@ const TopAppBar = () => {
                     alignItems: 'center',
                     justifyContent: 'center',
                     fontWeight: 'bold',
-                    cursor: 'pointer'
+                    cursor: 'pointer',
+                    fontSize: '14px'
                 }}>
-                    B
+                    {user?.name ? user.name.charAt(0).toUpperCase() : 'B'}
                 </div>
             </div>
         </header>
